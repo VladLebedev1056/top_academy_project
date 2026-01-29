@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Panel - Панель управления студентами</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+
+        <header class="header">
+            <h1><i class="fas fa-university"></i> University Panel</h1>
+            <p class="subtitle">Панель управления студентами университета</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="students">
+                <i class="fas fa-users"></i> Студенты
+            </button>
+            <button class="tab-btn" data-tab="add-student">
+                <i class="fas fa-user-plus"></i> Добавить студента
+            </button>
+            <button class="tab-btn" data-tab="faculties">
+                <i class="fas fa-graduation-cap"></i> Факультеты
+            </button>
+            <button class="tab-btn" data-tab="stats">
+                <i class="fas fa-chart-bar"></i> Статистика
+            </button>
+        </nav>
+
+
+        <main class="content">
+
+            <section id="students" class="tab-content active">
+                <div class="section-header">
+                    <h2><i class="fas fa-list"></i> Список студентов</h2>
+                    <div class="controls">
+                        <input type="text" id="searchInput" placeholder="Поиск по имени, фамилии, email...">
+                        <select id="facultyFilter">
+                            <option value="">Все факультеты</option>
+                        </select>
+                        <select id="courseFilter">
+                            <option value="">Все курсы</option>
+                            <option value="1">1 курс</option>
+                            <option value="2">2 курс</option>
+                            <option value="3">3 курс</option>
+                            <option value="4">4 курс</option>
+                            <option value="5">5 курс</option>
+                            <option value="6">6 курс</option>
+                        </select>
+                        <button class="btn" onclick="loadStudents()">
+                            <i class="fas fa-sync-alt"></i> Обновить
+                        </button>
+                    </div>
+                </div>
+                <div id="studentsList" class="loading">
+                    <p><i class="fas fa-spinner fa-spin"></i> Загрузка данных...</p>
+                </div>
+            </section>
+
+
+            <section id="add-student" class="tab-content">
+                <h2><i class="fas fa-user-plus"></i> Добавить нового студента</h2>
+                <form id="studentForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">Имя *</label>
+                            <input type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Фамилия *</label>
+                            <input type="text" id="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="text" id="phone" placeholder="+79161234567">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthDate">Дата рождения *</label>
+                            <input type="date" id="birthDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="faculty">Факультет *</label>
+                            <select id="faculty" required>
+                                <option value="">Выберите факультет</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="enrollmentYear">Год поступления *</label>
+                            <input type="number" id="enrollmentYear" min="2000" max="2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course">Курс *</label>
+                            <select id="course" required>
+                                <option value="">Выберите курс</option>
+                                <option value="1">1 курс</option>
+                                <option value="2">2 курс</option>
+                                <option value="3">3 курс</option>
+                                <option value="4">4 курс</option>
+                                <option value="5">5 курс</option>
+                                <option value="6">6 курс</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Адрес</label>
+                        <textarea id="address" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Заметки</label>
+                        <textarea id="notes" rows="3" placeholder="Дополнительная информация..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Сохранить студента
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Очистить
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+
+            <section id="faculties" class="tab-content">
+                <h2><i class="fas fa-graduation-cap"></i> Факультеты</h2>
+                <div id="facultiesList" class="loading">
+                    <p><i class="fas fa-spinner fa-spin"></i> Загрузка факультетов...</p>
+                </div>
+            </section>
+
+
+            <section id="stats" class="tab-content">
+                <h2><i class="fas fa-chart-bar"></i> Статистика</h2>
+                <div id="statsContent" class="loading">
+                    <p><i class="fas fa-spinner fa-spin"></i> Загрузка статистики...</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>University Panel v1.0 | FastAPI + SQLite + Vanilla JS</p>
+            <p class="api-status">
+                <span id="apiStatus">Проверка подключения к API...</span>
+            </p>
+        </footer>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-edit"></i> Редактировать студента</h2>
+            <form id="editForm"></form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
